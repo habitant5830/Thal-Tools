@@ -3,40 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Pocket Tools — Simple tools without bloat</title>
+    <meta
+      name="description"
+      content="A collection of lightweight, practical and open-source tools without unnecessary bloat."
+    />
+
     <link rel="stylesheet" href="/styles/style.css" />
     <link rel="icon" href="/images/favicon.png" />
-    <title>Pocket Tools</title>
-  </head>
-  <body>
-    <header>
-      <a href="/index.html"
-        ><img src="images/logo.png" alt="header logo" class="header-logo" />
-      </a>
-      <nav>
-        <a href="/index.html">Home</a>
-        <a href="/about.html">About</a>
-      </nav>
-    </header>
-    <main>
-      <div class="greeting">
-        <span class="home-title">Pocket Tools</span>
-        <div class="home-logo">
-          <img src="/images/home.png" alt="home logo" />
-        </div>
-        <p>Same tools you use. But without bloat.</p>
-      </div>
 
-      <div class="tools-grid">
-        <a href="/tools/palette.html" class="tools">
-          <div>
-            <h2 class="tool-heading">Color Palette</h2>
-            <p class="tool-description">Generate unique color palettes.</p>
-          </div>
-        </a>
-      </div>
+    <script src="/js/layout.js" defer></script>
+  </head>
+
+  <body>
+    <div id="header"></div>
+
+    <main>
+      <section class="greeting">
+        <img class="home-logo" src="/images/home.png" alt="home-logo" />
+
+        <h1 class="home-title">Pocket Tools</h1>
+        <p>Same tools you use. But without bloat.</p>
+      </section>
+
+      <section class="tool-collection">
+        <div class="section-heading">
+          <h2>Explore tools</h2>
+          <p>Small utilities for everyday tasks.</p>
+        </div>
+
+        <div class="tools-grid">
+          <a href="/tools/image-metadata-cleaner.html" class="tool-card">
+            <div>
+              <h3>Image Metadata Cleaner</h3>
+              <p>Remove hidden metadata from your images.</p>
+            </div>
+          </a>
+        </div>
+      </section>
     </main>
-    <footer>
-      <a href="/privacy-policy.html">Privacy Policy</a>
-    </footer>
+
+    <div id="footer"></div>
   </body>
 </html>
