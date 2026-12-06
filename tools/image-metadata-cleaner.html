@@ -14,6 +14,8 @@
     <link rel="icon" type="image/webp" href="/images/favicon.png" />
 
     <script src="/js/layout.js" defer></script>
+    <script src="/js/image-metadata-reader.js" defer></script>
+    <script src="/js/image-metadata-cleaner.js" defer></script>
     <script src="/js/image-metadata-cleaner.js" defer></script>
   </head>
 
@@ -24,28 +26,88 @@
       <section class="tool-page">
         <header class="page-heading">
           <h1>Image Metadata Cleaner</h1>
-          <p>
-            Remove hidden metadata from your images. Everything happens locally
-            in your browser.
-          </p>
+          <p>Inspect image metadata and remove it locally in your browser.</p>
         </header>
 
         <div class="tool-controls">
           <label for="imageInput">Choose an image</label>
-          <input
-            type="file"
-            id="imageInput"
-            accept="image/jpeg,image/png,image/webp"
-          />
+
+          <div class="file-actions">
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/jpeg,image/png,image/webp"
+            />
+
+            <button type="button" id="clearButton" disabled>Clear</button>
+          </div>
         </div>
 
-        <div class="image-preview">
-          <img id="imagePreview" alt="Selected image preview" hidden />
-        </div>
+        <span id="selectedFileName" aria-live="polite">
+          No image selected
+        </span>
+
+        <section id="imageDetails" hidden>
+          <div class="image-preview">
+            <img id="imagePreview" alt="Selected image preview" hidden />
+          </div>
+
+          <section class="metadata-section">
+            <h2>Image information</h2>
+            <dl id="imageInformation"></dl>
+          </section>
+
+          <section class="metadata-section">
+            <h2>Detected metadata</h2>
+            <dl id="metadataInformation"></dl>
+          </section>
+
+          <div id="locationWarning" class="location-warning" hidden>
+            <div class="location-warning-heading">
+              <strong>
+                <span aria-hidden="true">⚠</span>
+                Location information detected
+              </strong>
+
+              <button
+                type="button"
+                id="locationWarningToggle"
+                aria-expanded="false"
+                aria-controls="locationWarningDetails"
+              >
+                Why does this matter?
+              </button>
+            </div>
+
+            <p id="locationWarningDetails" hidden>
+              This image contains recognized location metadata. It may reveal
+              where the photograph was taken, potentially including private
+              places such as your home or workplace. Review the information
+              before sharing the original image.
+            </p>
+          </div>
+
+          <button type="button" id="cleanButton" disabled>Clean image</button>
+        </section>
+
+        <aside class="metadata-notice">
+          <strong>About metadata detection and cleaning</strong>
+          <p>
+            Metadata inspection is best-effort. Pocket Tools recognizes selected
+            EXIF, XMP and PNG metadata fields, but other formats, fields or
+            proprietary information may not be detected.
+          </p>
+          <p>
+            Cleaning creates a new image from its pixel data and does not modify
+            your original file. Most original embedded metadata is not carried
+            over, but technical information may be added during image export.
+            Complete metadata removal cannot be guaranteed.
+          </p>
+        </aside>
 
         <p id="statusMessage" role="status" aria-live="polite"></p>
 
-        <a id="downloadLink" hidden>Download cleaned image</a>
+        <a id="downloadLink" hidden> Download cleaned image </a>
       </section>
     </main>
 
