@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>XML Formatter — Thal Tools</title>
+
+    <meta
+      name="description"
+      content="Format and validate XML documents locally in your browser."
+    />
+
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="stylesheet" href="/styles/style.css" />
+
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/xml-formatter/xml-formatter.js" defer></script>
+  </head>
+
+  <body>
+    <div id="header"></div>
+
+    <main>
+      <section class="tool-page">
+        <header class="page-heading">
+          <h1>XML Formatter</h1>
+          <p>Format and validate XML documents locally in your browser.</p>
+        </header>
+        <div class="xml-formatter">
+          <div class="xml-input-section">
+            <label for="xmlInput">XML input</label>
+            <textarea
+              id="xmlInput"
+              spellcheck="false"
+              placeholder="Paste your XML here..."
+            ></textarea>
+          </div>
+
+          <div class="xml-controls">
+            <label for="indentSize">Indentation</label>
+            <select id="indentSize">
+              <option value="2">2 spaces</option>
+              <option value="4" selected>4 spaces</option>
+            </select>
+
+            <button type="button" id="pasteButton">Paste</button>
+            <button type="button" id="formatButton">Format XML</button>
+            <button type="button" id="minifyButton">Minify</button>
+            <button type="button" id="clearButton">Clear</button>
+          </div>
+
+          <p id="xmlStatus" role="status" aria-live="polite"></p>
+
+          <div class="xml-output-section">
+            <div class="xml-output-heading">
+              <label for="xmlOutput">Formatted XML</label>
+              <button type="button" id="copyButton" disabled>Copy</button>
+              <button type="button" id="downloadButton" disabled>
+                Download
+              </button>
+              <button type="button" id="swapButton" disabled>Swap</button>
+              <input
+                type="text"
+                id="xmlFilename"
+                value="formatted.xml"
+                aria-label="Download filename"
+                placeholder="Filename.xml"
+              />
+            </div>
+
+            <textarea
+              id="xmlOutput"
+              readonly
+              spellcheck="false"
+              placeholder="Formatted XML will appear here..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footer"></div>
+  </body>
+</html>
