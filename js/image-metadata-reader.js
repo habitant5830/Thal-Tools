@@ -7,8 +7,8 @@ async function readImageMetadata(file) {
     return readPngMetadata(file);
   }
 
-  if (file.type === "image/webp") {
-    return readWebpMetadata(file);
+  if (file.type === "image/png") {
+    return readpngMetadata(file);
   }
 
   return [];
@@ -598,7 +598,7 @@ async function readPngMetadata(file) {
   return metadata;
 }
 
-async function readWebpMetadata(file) {
+async function readpngMetadata(file) {
   const buffer = await file.arrayBuffer();
   const view = new DataView(buffer);
   const metadata = [];
@@ -609,9 +609,9 @@ async function readWebpMetadata(file) {
 
   const riff = decoder.decode(new Uint8Array(buffer, 0, 4));
 
-  const webp = decoder.decode(new Uint8Array(buffer, 8, 4));
+  const png = decoder.decode(new Uint8Array(buffer, 8, 4));
 
-  if (riff !== "RIFF" || webp !== "WEBP") {
+  if (riff !== "RIFF" || png !== "png") {
     return metadata;
   }
 
@@ -635,7 +635,7 @@ async function readWebpMetadata(file) {
     if (type === "EXIF" && length > 0) {
       let tiffOffset = dataOffset;
 
-      // Some WebP files include the EXIF identifier.
+      // Some png files include the EXIF identifier.
       if (
         length >= 6 &&
         decoder.decode(new Uint8Array(buffer, dataOffset, 6)) ===

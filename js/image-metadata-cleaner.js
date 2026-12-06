@@ -95,10 +95,10 @@ imageInput.addEventListener("change", () => {
 
   if (!file) return;
 
-  const supportedTypes = ["image/jpeg", "image/png", "image/webp"];
+  const supportedTypes = ["image/jpeg", "image/png", "image/png"];
 
   if (!supportedTypes.includes(file.type)) {
-    statusMessage.textContent = "Please select a JPEG, PNG or WebP image.";
+    statusMessage.textContent = "Please select a JPEG, PNG or png image.";
 
     return;
   }
@@ -141,7 +141,7 @@ imageInput.addEventListener("change", () => {
     const formats = {
       "image/jpeg": "JPEG",
       "image/png": "PNG",
-      "image/webp": "WebP",
+      "image/png": "png",
     };
 
     addInformation(imageInformation, "Filename", file.name);
@@ -270,7 +270,7 @@ cleanButton.addEventListener("click", () => {
     const extensions = {
       "image/jpeg": "jpg",
       "image/png": "png",
-      "image/webp": "webp",
+      "image/png": "png",
     };
 
     const extension = extensions[blob.type];

@@ -261,8 +261,11 @@ main {
 /* Footer */
 footer {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
 
   padding: 1rem;
   margin: 1rem 0;
@@ -271,6 +274,22 @@ footer {
   border-radius: var(--radius-card);
 
   background-color: var(--color-surface);
+
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--color-muted);
+}
+
+footer a:hover {
+  color: var(--color-accent);
 }
 
 /* Image metadata cleaner */

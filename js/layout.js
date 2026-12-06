@@ -2,7 +2,7 @@
 const header = `
     <header>
         <a href="index.html">
-            <img class="header-logo" src="images/logo.png" alt="Pocket Tools">
+            <img class="header-logo" src="images/logo.png" alt="Thal Tools">
         </a>
 
         <nav aria-label="Main navigation">
@@ -22,6 +22,7 @@ if (headerPlace) {
 const footer = `
     <footer>
       <a href="/privacy.html">Privacy Policy</a>
+      <p>© 2026 Thal Tools. All rights reserved.</p>
     </footer>
                 `;
 
