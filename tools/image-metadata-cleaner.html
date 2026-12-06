@@ -90,25 +90,38 @@
           <button type="button" id="cleanButton" disabled>Clean image</button>
         </section>
 
-        <aside class="metadata-notice">
-          <strong>About metadata detection and cleaning</strong>
-          <p>
-            Metadata inspection is best-effort. Pocket Tools recognizes selected
-            EXIF, XMP and PNG metadata fields, but other formats, fields or
-            proprietary information may not be detected.
-          </p>
-          <p>
-            Cleaning creates a new image from its pixel data and does not modify
-            your original file. Most original embedded metadata is not carried
-            over, but technical information may be added during image export.
-            Complete metadata removal cannot be guaranteed.
-          </p>
-        </aside>
-
         <p id="statusMessage" role="status" aria-live="polite"></p>
 
         <a id="downloadLink" hidden> Download cleaned image </a>
       </section>
+
+      <section id="cleaningReport" class="cleaning-report" hidden>
+        <h2>Cleaning report</h2>
+
+        <dl class="cleaning-summary">
+          <dt>Metadata fields detected</dt>
+          <dd id="reportMetadataCount">—</dd>
+
+          <dt>Original file size</dt>
+          <dd id="reportOriginalSize">—</dd>
+
+          <dt>Cleaned file size</dt>
+          <dd id="reportCleanedSize">—</dd>
+        </dl>
+
+        <details class="cleaning-details">
+          <summary>View detected metadata</summary>
+          <dl id="reportMetadata"></dl>
+        </details>
+      </section>
+
+      <aside class="metadata-notice">
+        <strong>About metadata cleaning</strong>
+        <p>
+          Detection and removal are best-effort. The image is re-encoded
+          locally, but complete metadata removal cannot be guaranteed.
+        </p>
+      </aside>
     </main>
 
     <div id="footer"></div>

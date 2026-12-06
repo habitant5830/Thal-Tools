@@ -7,6 +7,11 @@ const metadataInformation = document.getElementById("metadataInformation");
 const cleanButton = document.getElementById("cleanButton");
 const statusMessage = document.getElementById("statusMessage");
 const downloadLink = document.getElementById("downloadLink");
+const cleaningReport = document.getElementById("cleaningReport");
+const reportMetadataCount = document.getElementById("reportMetadataCount");
+const reportOriginalSize = document.getElementById("reportOriginalSize");
+const reportCleanedSize = document.getElementById("reportCleanedSize");
+const reportMetadata = document.getElementById("reportMetadata");
 const locationWarning = document.getElementById("locationWarning");
 const locationWarningToggle = document.getElementById("locationWarningToggle");
 const locationWarningDetails = document.getElementById(
@@ -18,6 +23,8 @@ let selectedFile = null;
 let previewUrl = null;
 let cleanedUrl = null;
 let loadedImage = null;
+let detectedMetadata = [];
+let metadataInspectionFailed = false;
 
 function revokeImageUrls() {
   if (previewUrl) {
@@ -41,7 +48,7 @@ function addInformation(container, label, value) {
   container.append(term, description);
 }
 
-function resetTool() {
+function resetTool(preserveFileInput = false) {
   revokeImageUrls();
 
   selectedFile = null;
@@ -51,11 +58,22 @@ function resetTool() {
   locationWarningDetails.hidden = true;
   locationWarningToggle.setAttribute("aria-expanded", "false");
 
-  imageInput.value = "";
+  if (!preserveFileInput) {
+    imageInput.value = "";
+  }
   imagePreview.removeAttribute("src");
   imagePreview.hidden = true;
 
   selectedFileName.textContent = "No image selected";
+
+  cleaningReport.hidden = true;
+  reportMetadataCount.textContent = "";
+  reportOriginalSize.textContent = "";
+  reportCleanedSize.textContent = "";
+  reportMetadata.replaceChildren();
+
+  detectedMetadata = [];
+  metadataInspectionFailed = false;
 
   imageDetails.hidden = true;
   imageInformation.replaceChildren();
@@ -73,7 +91,7 @@ function resetTool() {
 imageInput.addEventListener("change", () => {
   const file = imageInput.files[0];
 
-  resetTool();
+  resetTool(true);
 
   if (!file) return;
 
@@ -141,7 +159,7 @@ imageInput.addEventListener("change", () => {
 
     imageDetails.hidden = false;
     clearButton.disabled = false;
-    cleanButton.disabled = false;
+    cleanButton.disabled = true;
 
     statusMessage.textContent = "Reading image metadata...";
 
@@ -150,6 +168,7 @@ imageInput.addEventListener("change", () => {
         if (previewUrl !== currentPreviewUrl) return;
 
         metadataInformation.replaceChildren();
+        detectedMetadata = metadata;
 
         const hasLocationMetadata = metadata.some((item) =>
           /^(GPS —|IPTC — (City|State or province|Country)|XMP — (GPS|City|State|Country|Location))/i.test(
@@ -174,12 +193,26 @@ imageInput.addEventListener("change", () => {
         }
 
         statusMessage.textContent = "Image loaded and inspected.";
+        cleanButton.disabled = false;
       })
       .catch(() => {
         if (previewUrl !== currentPreviewUrl) return;
 
+        detectedMetadata = [];
+        metadataInspectionFailed = true;
+
+        metadataInformation.replaceChildren();
+
+        addInformation(
+          metadataInformation,
+          "Result",
+          "Metadata inspection failed.",
+        );
+
         statusMessage.textContent =
           "Image loaded, but metadata inspection failed.";
+
+        cleanButton.disabled = false;
       });
   };
 
@@ -259,6 +292,36 @@ cleanButton.addEventListener("click", () => {
     downloadLink.href = cleanedUrl;
     downloadLink.download = `${originalName}-cleaned.${extension}`;
     downloadLink.hidden = false;
+
+    reportMetadataCount.textContent = metadataInspectionFailed
+      ? "Unavailable"
+      : detectedMetadata.length;
+
+    reportOriginalSize.textContent = `${originalSize} MB`;
+
+    reportCleanedSize.textContent = `${cleanedSize} MB`;
+
+    reportMetadata.replaceChildren();
+
+    if (metadataInspectionFailed) {
+      addInformation(
+        reportMetadata,
+        "Result",
+        "Inspection failed. Metadata could not be assessed.",
+      );
+    } else if (detectedMetadata.length === 0) {
+      addInformation(
+        reportMetadata,
+        "Result",
+        "No supported metadata fields were detected.",
+      );
+    } else {
+      for (const item of detectedMetadata) {
+        addInformation(reportMetadata, item.label, item.value);
+      }
+    }
+
+    cleaningReport.hidden = false;
 
     statusMessage.textContent = `Image cleaned · Original: ${originalSize} MB · Cleaned: ${cleanedSize} MB`;
 
