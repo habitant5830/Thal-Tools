@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Meme Generator — Thal Tools</title>
+    <meta
+      name="description"
+      content="Create individual memes or combine multiple images into memes locally in your browser."
+    />
+
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="stylesheet" href="/styles/styles.css" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/meme-generator/meme-generator.js" defer></script>
+  </head>
+
+  <body>
+    <div id="header"></div>
+
+    <main>
+      <section class="tool-page meme-generator">
+        <header class="page-heading">
+          <h1>Meme Generator</h1>
+          <p>Create memes from your images, without uploading them anywhere.</p>
+        </header>
+
+        <section class="meme-workspace">
+          <section class="meme-editor">
+            <div class="meme-file-actions">
+              <input
+                type="file"
+                id="imageInput"
+                accept="image/*"
+                multiple
+                hidden
+              />
+            </div>
+            <div
+              id="imageGallery"
+              class="meme-gallery"
+              aria-label="Uploaded images"
+            >
+              <p class="meme-empty-gallery">
+                Your uploaded images will appear here.
+              </p>
+            </div>
+
+            <div class="meme-gallery-footer">
+              <p id="imageCount" aria-live="polite">No images selected</p>
+              <button type="button" id="clearButton" disabled>Clear all</button>
+            </div>
+
+            <div class="meme-editor-actions">
+              <button type="button" id="removeImageButton" disabled>
+                Remove selected
+              </button>
+            </div>
+
+            <div class="meme-mode-controls">
+              <label for="memeMode">Creation mode</label>
+
+              <select id="memeMode">
+                <option value="individual">Individual meme</option>
+                <option value="combined">Combined meme</option>
+              </select>
+            </div>
+
+            <div id="layoutControls" class="meme-control-group" hidden>
+              <label for="memeLayout">Image layout</label>
+
+              <select id="memeLayout">
+                <option value="auto">Automatic</option>
+                <option value="columns">Side by side</option>
+                <option value="rows">Stacked</option>
+                <option value="grid">Grid</option>
+              </select>
+            </div>
+
+            <div class="meme-control-group">
+              <label for="topText">Top caption</label>
+              <input
+                type="text"
+                id="topText"
+                placeholder="Enter top caption..."
+                maxlength="160"
+              />
+            </div>
+
+            <div class="meme-control-group">
+              <label for="bottomText">Bottom caption</label>
+              <input
+                type="text"
+                id="bottomText"
+                placeholder="Enter bottom caption..."
+                maxlength="160"
+              />
+            </div>
+
+            <div class="meme-control-group">
+              <label for="fontSize">
+                Text size
+                <span id="fontSizeValue">64 px</span>
+              </label>
+
+              <input type="range" id="fontSize" min="28" max="100" value="64" />
+            </div>
+
+            <div class="meme-color-controls">
+              <div class="meme-control-group">
+                <label for="textColor">Text color</label>
+                <input type="color" id="textColor" value="#ffffff" />
+              </div>
+
+              <div class="meme-control-group">
+                <label for="outlineColor">Outline color</label>
+                <input type="color" id="outlineColor" value="#000000" />
+              </div>
+            </div>
+
+            <div class="meme-editor-actions">
+              <button type="button" id="resetTextButton">Reset captions</button>
+            </div>
+          </section>
+
+          <section class="meme-preview-section">
+            <div class="meme-section-heading">
+              <h2>Preview</h2>
+              <p>Your meme updates as you edit it.</p>
+            </div>
+
+            <div class="meme-canvas-container">
+              <canvas
+                id="memeCanvas"
+                width="1200"
+                height="1200"
+                hidden
+                aria-label="Meme preview"
+              ></canvas>
+
+              <p id="canvasPlaceholder">Upload images to start creating.</p>
+            </div>
+
+            <div class="meme-export-controls">
+              <div class="meme-control-group">
+                <label for="exportFormat">Export format</label>
+
+                <select id="exportFormat">
+                  <option value="image/png">PNG</option>
+                  <option value="image/jpeg">JPEG</option>
+                </select>
+              </div>
+
+              <button type="button" id="downloadButton" disabled>
+                Download meme
+              </button>
+            </div>
+
+            <p id="memeStatus" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+      </section>
+
+      <aside class="meme-notice">
+        <strong>Private by design</strong>
+        <p>
+          All image processing and meme generation happen locally in your
+          browser. Your images are not uploaded to a server.
+        </p>
+      </aside>
+    </main>
+
+    <div id="footer"></div>
+  </body>
+</html>

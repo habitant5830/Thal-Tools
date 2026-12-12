@@ -3,30 +3,74 @@
   color-scheme: light;
 
   --font-primary: system-ui, sans-serif;
+  --color-warning: #b68a46;
 
-  --color-background: #f3efe6;
-  --color-surface: #fffcf5;
-  --color-text: #302d27;
-  --color-muted: #777166;
-  --color-accent: #687454;
-  --color-border: #ddd5c6;
+  /* Backgrounds */
+  --color-background: #f8f0fb;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f3eafb;
 
+  /* Typography */
+  --color-text: #30243d;
+  --color-muted: #756b80;
+
+  /* Brand */
+  --color-accent: #6320ee;
+  --color-accent-hover: #5118cc;
+
+  /* Borders and focus */
+  --color-border: #e4d9ed;
+  --color-focus: #6320ee;
+
+  /* Semantic colors */
+  --color-success: #23864a;
+  --color-danger: #d92d36;
+  --color-info: #3772ff;
+
+  /* Supporting palette */
+  --color-violet: #6320ee;
+  --color-green: #44af69;
+  --color-red: #f8333c;
+  --color-blue: #3772ff;
+  --color-magenta: #f038ff;
+  --color-rose: #df928e;
+
+  /* Layout */
   --content-width: 900px;
   --site-width: 1100px;
 
+  /* Shape */
   --radius-card: 12px;
   --radius-button: 8px;
 }
 
+/* Dark theme */
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-background: #211f1b;
-  --color-surface: #2d2a24;
-  --color-text: #e9e0d1;
-  --color-muted: #aaa18f;
-  --color-accent: #a1a982;
-  --color-border: #494238;
+  --color-warning: #e0b45c;
+
+  /* Backgrounds */
+  --color-background: #171321;
+  --color-surface: #211a2e;
+  --color-surface-hover: #302440;
+
+  /* Typography */
+  --color-text: #f8f0fb;
+  --color-muted: #b9aec9;
+
+  /* Brand */
+  --color-accent: #a78bfa;
+  --color-accent-hover: #c4b5fd;
+
+  /* Borders and focus */
+  --color-border: #40334f;
+  --color-focus: #c4b5fd;
+
+  /* Semantic colors */
+  --color-success: #65d58b;
+  --color-danger: #ff737a;
+  --color-info: #78a5ff;
 }
 
 /* Icons color */
@@ -67,7 +111,7 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -109,6 +153,44 @@ nav a {
 nav a:hover {
   color: var(--color-accent);
   text-decoration: none;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--color-surface-hover);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 /* Main content */
@@ -153,7 +235,7 @@ main {
 
 /* Tool collection */
 .tool-collection {
-  margin: 3rem 0;
+  margin: 3.5rem 0;
 }
 
 .section-heading {
@@ -173,7 +255,40 @@ main {
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.25rem;
+}
+
+.tool-card {
+  min-height: 130px;
+  display: flex;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+/* Feedback and support */
+.feedback-section {
+  max-width: var(--content-width);
+  margin: 4rem auto 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.feedback-section h2 {
+  margin-bottom: 0.75rem;
+}
+
+.feedback-section p {
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.feedback-section a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.feedback-section a:hover {
+  color: var(--color-accent-hover);
 }
 
 /* Informational pages */
@@ -367,7 +482,7 @@ footer a:hover {
 }
 
 #downloadLink:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -479,7 +594,7 @@ footer a:hover {
 
 .file-actions button:focus-visible,
 #cleanButton:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -506,6 +621,7 @@ footer a:hover {
   padding: 1rem 1.25rem;
   background: var(--color-surface);
   border: 1px solid #b68a46;
+  border-left: 3px solid var(--color-warning);
   border-radius: var(--radius-card);
 }
 
@@ -546,7 +662,7 @@ footer a:hover {
 }
 
 .location-warning button:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
 
@@ -649,7 +765,7 @@ footer a:hover {
 
 .xml-formatter textarea:focus,
 .xml-formatter select:focus {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -698,7 +814,418 @@ footer a:hover {
   font-size: 0.9rem;
 }
 
+/* Meme generator */
+.meme-generator {
+  max-width: 900px;
+}
+
+.meme-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.meme-upload > label {
+  font-weight: 600;
+}
+
+.meme-upload p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Workspace */
+.meme-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.meme-editor,
+.meme-preview-section {
+  min-width: 0;
+}
+
+.meme-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.meme-section-heading h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.meme-section-heading p {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Image gallery */
+.meme-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.meme-empty-gallery {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 1rem;
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.meme-gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.meme-gallery-footer p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Clear button */
+.meme-gallery-footer button {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.meme-gallery-footer button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-background);
+}
+
+.meme-gallery-footer button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Editor controls */
+.meme-mode-controls,
+.meme-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.meme-mode-controls label,
+.meme-control-group label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.meme-mode-controls select,
+.meme-control-group select,
+.meme-control-group input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  font: inherit;
+}
+
+.meme-control-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.meme-color-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.meme-control-group input[type="color"] {
+  width: 100%;
+  height: 40px;
+  padding: 3px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+}
+
+.meme-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.meme-generator select:focus,
+.meme-generator input:focus-visible,
+.meme-generator button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.meme-generator [hidden] {
+  display: none !important;
+}
+
+/* Preview */
+.meme-preview-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.meme-canvas-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 0.75rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+#memeCanvas {
+  display: none;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+#memeCanvas:not([hidden]) {
+  display: block;
+}
+
+#canvasPlaceholder {
+  margin: 0;
+  padding: 3rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.meme-export-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#memeStatus {
+  min-height: 1.5rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+#downloadButton {
+  align-self: flex-start;
+  padding: 0.75rem 1.25rem;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+#downloadButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+#downloadButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Privacy notice */
+.meme-notice {
+  padding: 1.25rem;
+  margin-top: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.meme-notice strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.meme-notice p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.meme-gallery-select {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.meme-gallery-item.selected .meme-gallery-select {
+  border-color: var(--color-accent);
+}
+
+.meme-gallery-select img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.meme-gallery-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meme-gallery-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 130px;
+  padding: 12px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+
+.meme-gallery-add:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.meme-gallery-add-icon {
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Meme editor action buttons */
+.meme-editor-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.meme-editor-actions button:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-accent);
+}
+
+.meme-editor-actions button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Remove image */
+#removeImageButton {
+  color: var(--color-danger);
+}
+
+#removeImageButton:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+/* Reset text */
+#resetTextButton {
+  color: var(--color-text);
+}
+
+#resetTextButton:hover:not(:disabled) {
+  color: var(--color-accent);
+}
+
+/* Disabled state */
+.meme-editor-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 /* Responsive layout */
+@media (max-width: 700px) {
+  .meme-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .meme-gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .meme-preview-section {
+    order: -1;
+  }
+}
+
 @media (max-width: 600px) {
   #header > header {
     flex-wrap: wrap;
@@ -737,5 +1264,20 @@ footer a:hover {
   .cleaning-summary dd,
   .cleaning-details dd {
     margin-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .meme-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .meme-file-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .meme-file-actions button {
+    align-self: flex-start;
   }
 }
