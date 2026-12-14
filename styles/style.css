@@ -870,6 +870,58 @@ footer a:hover {
   font-size: 0.9rem;
 }
 
+.meme-rotation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.meme-rotation-controls button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.meme-rotation-controls button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.meme-rotation-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.meme-order-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.meme-order-controls button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.meme-order-controls button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.meme-order-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 /* Image gallery */
 .meme-gallery {
   display: grid;

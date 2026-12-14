@@ -6,6 +6,27 @@ const imageCount = document.getElementById("imageCount");
 const memeMode = document.getElementById("memeMode");
 const memeLayout = document.getElementById("memeLayout");
 const layoutControls = document.getElementById("layoutControls");
+const imageTransformControls = document.getElementById(
+  "imageTransformControls",
+);
+const imageFit = document.getElementById("imageFit");
+const imageScale = document.getElementById("imageScale");
+const imageScaleValue = document.getElementById("imageScaleValue");
+const rotateLeftButton = document.getElementById("rotateLeftButton");
+const rotateRightButton = document.getElementById("rotateRightButton");
+const moveImageLeftButton = document.getElementById("moveImageLeftButton");
+const moveImageRightButton = document.getElementById("moveImageRightButton");
+
+const captionScope = document.getElementById("captionScope");
+
+const topCaptionPosition = document.getElementById("topCaptionPosition");
+const bottomCaptionPosition = document.getElementById("bottomCaptionPosition");
+
+const topCaptionOffset = document.getElementById("topCaptionOffset");
+const bottomCaptionOffset = document.getElementById("bottomCaptionOffset");
+
+const topCaptionCustom = document.getElementById("topCaptionCustom");
+const bottomCaptionCustom = document.getElementById("bottomCaptionCustom");
 
 const topText = document.getElementById("topText");
 const bottomText = document.getElementById("bottomText");
@@ -32,6 +53,43 @@ const PANEL_GAP = 8;
 let images = [];
 let selectedIndex = 0;
 
+const compositionCaptions = {
+  top: {
+    text: "",
+    position: "top",
+    offset: 15,
+  },
+  bottom: {
+    text: "",
+    position: "bottom",
+    offset: 85,
+  },
+};
+
+function getActiveCaptions() {
+  if (captionScope.value === "selected" && images[selectedIndex]) {
+    return images[selectedIndex].captions;
+  }
+
+  return compositionCaptions;
+}
+
+function syncCaptionControls() {
+  const captions = getActiveCaptions();
+
+  topText.value = captions.top.text;
+  bottomText.value = captions.bottom.text;
+
+  topCaptionPosition.value = captions.top.position;
+  bottomCaptionPosition.value = captions.bottom.position;
+
+  topCaptionOffset.value = captions.top.offset;
+  bottomCaptionOffset.value = captions.bottom.offset;
+
+  topCaptionCustom.hidden = captions.top.position !== "custom";
+  bottomCaptionCustom.hidden = captions.bottom.position !== "custom";
+}
+
 canvas.width = WIDTH;
 canvas.height = HEIGHT;
 
@@ -55,7 +113,23 @@ function updateControls() {
 
   layoutControls.hidden = !hasImages || memeMode.value !== "combined";
 
+  imageTransformControls.hidden = !hasImages;
+
+  if (hasImages && images[selectedIndex]) {
+    const item = images[selectedIndex];
+
+    imageFit.value = item.fit;
+    imageScale.value = item.scale;
+    imageScaleValue.textContent = `${Math.round(item.scale * 100)}%`;
+  }
+
   removeImageButton.disabled = !hasImages;
+  rotateLeftButton.disabled = !hasImages;
+  rotateRightButton.disabled = !hasImages;
+  moveImageLeftButton.disabled = !hasImages || selectedIndex <= 0;
+
+  moveImageRightButton.disabled =
+    !hasImages || selectedIndex >= images.length - 1;
 
   if (!hasImages) {
     updateStatus("");
@@ -72,6 +146,23 @@ function loadImage(file) {
         file,
         image,
         url,
+        fit: "crop",
+        scale: 1,
+        rotation: 0,
+        offsetX: 0,
+        offsetY: 0,
+        captions: {
+          top: {
+            text: "",
+            position: "top",
+            offset: 15,
+          },
+          bottom: {
+            text: "",
+            position: "bottom",
+            offset: 85,
+          },
+        },
       });
     };
 
@@ -153,6 +244,7 @@ function renderGallery() {
 
     selectButton.addEventListener("click", () => {
       selectedIndex = index;
+      syncCaptionControls();
       renderGallery();
       updateControls();
       renderMeme();
@@ -189,11 +281,9 @@ function removeSelectedImage() {
   URL.revokeObjectURL(removedImage.url);
   images.splice(selectedIndex, 1);
 
-  if (images.length === 0) {
-    selectedIndex = -1;
-  } else {
-    selectedIndex = Math.min(selectedIndex, images.length - 1);
-  }
+  selectedIndex = images.length
+    ? Math.min(selectedIndex, images.length - 1)
+    : -1;
 
   renderGallery();
   updateControls();
@@ -202,7 +292,30 @@ function removeSelectedImage() {
   updateStatus(`${removedImage.file.name} removed.`);
 }
 
+function moveSelectedImage(direction) {
+  const newIndex = selectedIndex + direction;
+
+  if (newIndex < 0 || newIndex >= images.length) {
+    return;
+  }
+
+  const [item] = images.splice(selectedIndex, 1);
+  images.splice(newIndex, 0, item);
+
+  selectedIndex = newIndex;
+
+  renderGallery();
+  updateControls();
+  renderMeme();
+}
+
 function getImagesForRendering() {
+  if (memeMode.value === "individual") {
+    const selectedImage = images[selectedIndex];
+
+    return selectedImage ? [selectedImage] : [];
+  }
+
   return images;
 }
 
@@ -306,38 +419,43 @@ function getPanelRects(count) {
   });
 }
 
-function drawImageCover(image, rect) {
+function drawImage(image, rect, item) {
+  const gap = PANEL_GAP / 2;
+
+  const x = rect.x + gap;
+  const y = rect.y + gap;
+  const width = rect.width - PANEL_GAP;
+  const height = rect.height - PANEL_GAP;
+
   const sourceWidth = image.naturalWidth;
   const sourceHeight = image.naturalHeight;
 
-  const sourceRatio = sourceWidth / sourceHeight;
-  const targetRatio = rect.width / rect.height;
+  const scaleX = width / sourceWidth;
+  const scaleY = height / sourceHeight;
 
-  let cropWidth = sourceWidth;
-  let cropHeight = sourceHeight;
+  const baseScale =
+    item.fit === "fit" ? Math.min(scaleX, scaleY) : Math.max(scaleX, scaleY);
 
-  if (sourceRatio > targetRatio) {
-    cropWidth = sourceHeight * targetRatio;
-  } else {
-    cropHeight = sourceWidth / targetRatio;
-  }
+  const scale = baseScale * item.scale;
 
-  const sourceX = (sourceWidth - cropWidth) / 2;
-  const sourceY = (sourceHeight - cropHeight) / 2;
+  const drawWidth = sourceWidth * scale;
+  const drawHeight = sourceHeight * scale;
 
-  const gap = PANEL_GAP / 2;
+  const centerX = x + width / 2 + item.offsetX;
+  const centerY = y + height / 2 + item.offsetY;
 
-  ctx.drawImage(
-    image,
-    sourceX,
-    sourceY,
-    cropWidth,
-    cropHeight,
-    rect.x + gap,
-    rect.y + gap,
-    rect.width - PANEL_GAP,
-    rect.height - PANEL_GAP,
-  );
+  ctx.save();
+
+  ctx.beginPath();
+  ctx.rect(x, y, width, height);
+  ctx.clip();
+
+  ctx.translate(centerX, centerY);
+  ctx.rotate((item.rotation * Math.PI) / 180);
+
+  ctx.drawImage(image, -drawWidth / 2, -drawHeight / 2, drawWidth, drawHeight);
+
+  ctx.restore();
 }
 
 function wrapText(text, maxWidth, size) {
@@ -365,18 +483,49 @@ function wrapText(text, maxWidth, size) {
   return lines;
 }
 
-function drawCaption(text, position) {
+function drawCaption(text, settings, rect) {
   if (!text.trim()) {
     return;
   }
 
   const size = Number(fontSize.value);
   const lineHeight = size * 1.2;
-  const maxWidth = WIDTH - 100;
+  const margin = rect.height * 0.05;
+  const maxWidth = rect.width * 0.9;
 
   const lines = wrapText(text, maxWidth, size);
+  const blockHeight = (lines.length - 1) * lineHeight;
+
+  let centerY;
+
+  switch (settings.position) {
+    case "top":
+      centerY = rect.y + margin + size / 2 + blockHeight / 2;
+      break;
+
+    case "center":
+      centerY = rect.y + rect.height / 2;
+      break;
+
+    case "bottom":
+      centerY = rect.y + rect.height - margin - size / 2 - blockHeight / 2;
+      break;
+
+    case "custom":
+      centerY = rect.y + rect.height * (settings.offset / 100);
+      break;
+
+    default:
+      centerY = rect.y + rect.height / 2;
+  }
+
+  const firstY = centerY - blockHeight / 2;
 
   ctx.save();
+
+  ctx.beginPath();
+  ctx.rect(rect.x, rect.y, rect.width, rect.height);
+  ctx.clip();
 
   ctx.font = `bold ${size}px Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif`;
   ctx.textAlign = "center";
@@ -387,16 +536,12 @@ function drawCaption(text, position) {
   ctx.strokeStyle = outlineColor.value;
   ctx.fillStyle = textColor.value;
 
-  const firstY =
-    position === "top"
-      ? 65 + size / 2
-      : HEIGHT - 65 - (lines.length - 1) * lineHeight - size / 2;
-
   lines.forEach((line, index) => {
     const y = firstY + index * lineHeight;
+    const x = rect.x + rect.width / 2;
 
-    ctx.strokeText(line, WIDTH / 2, y, maxWidth);
-    ctx.fillText(line, WIDTH / 2, y, maxWidth);
+    ctx.strokeText(line, x, y, maxWidth);
+    ctx.fillText(line, x, y, maxWidth);
   });
 
   ctx.restore();
@@ -418,44 +563,61 @@ function renderMeme() {
   const rectangles = getPanelRects(selectedImages.length);
 
   selectedImages.forEach((item, index) => {
-    drawImageCover(item.image, rectangles[index]);
+    drawImage(item.image, rectangles[index], item);
   });
 
-  drawCaption(topText.value, "top");
-  drawCaption(bottomText.value, "bottom");
+  if (captionScope.value === "composition") {
+    const canvasRect = {
+      x: 0,
+      y: 0,
+      width: WIDTH,
+      height: HEIGHT,
+    };
+
+    drawCaption(
+      compositionCaptions.top.text,
+      compositionCaptions.top,
+      canvasRect,
+    );
+    drawCaption(
+      compositionCaptions.bottom.text,
+      compositionCaptions.bottom,
+      canvasRect,
+    );
+  } else {
+    selectedImages.forEach((item, index) => {
+      const originalIndex = images.indexOf(item);
+      const captions = item.captions;
+
+      drawCaption(captions.top.text, captions.top, rectangles[index]);
+      drawCaption(captions.bottom.text, captions.bottom, rectangles[index]);
+    });
+  }
 
   updateControls();
 }
 
 function resetCaptions() {
-  topText.value = "";
-  bottomText.value = "";
+  const captions = getActiveCaptions();
+
+  captions.top.text = "";
+  captions.top.position = "top";
+  captions.top.offset = 15;
+
+  captions.bottom.text = "";
+  captions.bottom.position = "bottom";
+  captions.bottom.offset = 85;
+
   fontSize.value = 64;
   fontSizeValue.textContent = "64 px";
 
   textColor.value = "#ffffff";
   outlineColor.value = "#000000";
 
+  syncCaptionControls();
   renderMeme();
+
   updateStatus("Captions reset.");
-}
-
-function removeSelectedImage() {
-  if (!images.length || memeMode.value !== "individual") {
-    return;
-  }
-
-  const removed = images.splice(selectedIndex, 1)[0];
-
-  URL.revokeObjectURL(removed.url);
-
-  selectedIndex = Math.min(selectedIndex, Math.max(0, images.length - 1));
-
-  renderGallery();
-  updateControls();
-  renderMeme();
-
-  updateStatus("Image removed.");
 }
 
 function clearImages() {
@@ -535,8 +697,6 @@ imageInput.addEventListener("change", (event) => {
 
 clearButton.addEventListener("click", clearImages);
 
-removeImageButton.addEventListener("click", removeSelectedImage);
-
 memeMode.addEventListener("change", () => {
   updateControls();
   renderMeme();
@@ -550,8 +710,15 @@ memeMode.addEventListener("change", () => {
 
 memeLayout.addEventListener("change", renderMeme);
 
-topText.addEventListener("input", renderMeme);
-bottomText.addEventListener("input", renderMeme);
+topText.addEventListener("input", () => {
+  getActiveCaptions().top.text = topText.value;
+  renderMeme();
+});
+
+bottomText.addEventListener("input", () => {
+  getActiveCaptions().bottom.text = bottomText.value;
+  renderMeme();
+});
 
 fontSize.addEventListener("input", () => {
   fontSizeValue.textContent = `${fontSize.value} px`;
@@ -566,6 +733,114 @@ removeImageButton.addEventListener("click", removeSelectedImage);
 resetTextButton.addEventListener("click", resetCaptions);
 
 downloadButton.addEventListener("click", downloadMeme);
+
+imageFit.addEventListener("change", () => {
+  if (!images[selectedIndex]) return;
+
+  images[selectedIndex].fit = imageFit.value;
+  renderMeme();
+});
+
+imageScale.addEventListener("input", () => {
+  if (!images[selectedIndex]) return;
+
+  const scale = Number(imageScale.value);
+
+  images[selectedIndex].scale = scale;
+  imageScaleValue.textContent = `${Math.round(scale * 100)}%`;
+
+  renderMeme();
+});
+imageFit.addEventListener("change", () => {
+  if (!images[selectedIndex]) return;
+
+  images[selectedIndex].fit = imageFit.value;
+  renderMeme();
+});
+
+imageScale.addEventListener("input", () => {
+  if (!images[selectedIndex]) return;
+
+  const scale = Number(imageScale.value);
+
+  images[selectedIndex].scale = scale;
+  imageScaleValue.textContent = `${Math.round(scale * 100)}%`;
+
+  renderMeme();
+});
+imageFit.addEventListener("change", () => {
+  if (!images[selectedIndex]) return;
+
+  images[selectedIndex].fit = imageFit.value;
+  renderMeme();
+});
+
+imageScale.addEventListener("input", () => {
+  if (!images[selectedIndex]) return;
+
+  const scale = Number(imageScale.value);
+
+  images[selectedIndex].scale = scale;
+  imageScaleValue.textContent = `${Math.round(scale * 100)}%`;
+
+  renderMeme();
+});
+
+rotateLeftButton.addEventListener("click", () => {
+  if (!images[selectedIndex]) return;
+
+  images[selectedIndex].rotation =
+    (images[selectedIndex].rotation - 90 + 360) % 360;
+
+  renderMeme();
+});
+
+rotateRightButton.addEventListener("click", () => {
+  if (!images[selectedIndex]) return;
+
+  images[selectedIndex].rotation = (images[selectedIndex].rotation + 90) % 360;
+
+  renderMeme();
+});
+
+moveImageLeftButton.addEventListener("click", () => {
+  moveSelectedImage(-1);
+});
+
+moveImageRightButton.addEventListener("click", () => {
+  moveSelectedImage(1);
+});
+
+captionScope.addEventListener("change", () => {
+  syncCaptionControls();
+  renderMeme();
+});
+
+topCaptionPosition.addEventListener("change", () => {
+  const captions = getActiveCaptions();
+  captions.top.position = topCaptionPosition.value;
+
+  topCaptionCustom.hidden = captions.top.position !== "custom";
+  renderMeme();
+});
+
+bottomCaptionPosition.addEventListener("change", () => {
+  const captions = getActiveCaptions();
+  captions.bottom.position = bottomCaptionPosition.value;
+
+  bottomCaptionCustom.hidden = captions.bottom.position !== "custom";
+  renderMeme();
+});
+
+topCaptionOffset.addEventListener("input", () => {
+  getActiveCaptions().top.offset = Number(topCaptionOffset.value);
+  renderMeme();
+});
+
+bottomCaptionOffset.addEventListener("input", () => {
+  getActiveCaptions().bottom.offset = Number(bottomCaptionOffset.value);
+  renderMeme();
+});
 
 // Initial state
 

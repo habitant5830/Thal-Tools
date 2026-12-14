@@ -80,6 +80,55 @@
               </select>
             </div>
 
+            <div id="imageTransformControls" class="meme-image-controls" hidden>
+              <div class="meme-control-group">
+                <label for="imageFit">Image fitting</label>
+                <select id="imageFit">
+                  <option value="crop">Crop to fill</option>
+                  <option value="fit">Fit entire image</option>
+                </select>
+              </div>
+
+              <div class="meme-control-group">
+                <label>Image rotation</label>
+                <div class="meme-rotation-controls">
+                  <button type="button" id="rotateLeftButton" disabled>
+                    ↶ Rotate left
+                  </button>
+                  <button type="button" id="rotateRightButton" disabled>
+                    ↷ Rotate right
+                  </button>
+                </div>
+              </div>
+
+              <div class="meme-control-group">
+                <label>Image order</label>
+                <div class="meme-order-controls">
+                  <button type="button" id="moveImageLeftButton" disabled>
+                    ← Move earlier
+                  </button>
+                  <button type="button" id="moveImageRightButton" disabled>
+                    Move later →
+                  </button>
+                </div>
+              </div>
+
+              <div class="meme-control-group">
+                <label for="imageScale">
+                  Image scale
+                  <span id="imageScaleValue">100%</span>
+                </label>
+                <input
+                  type="range"
+                  id="imageScale"
+                  min="0.5"
+                  max="3"
+                  step="0.1"
+                  value="1"
+                />
+              </div>
+            </div>
+
             <div class="meme-control-group">
               <label for="topText">Top caption</label>
               <input
@@ -98,6 +147,54 @@
                 placeholder="Enter bottom caption..."
                 maxlength="160"
               />
+            </div>
+
+            <div class="meme-control-group">
+              <label for="captionScope">Caption applies to</label>
+              <select id="captionScope">
+                <option value="composition">Entire composition</option>
+                <option value="selected">Selected image</option>
+              </select>
+            </div>
+
+            <div class="meme-control-group">
+              <label for="topCaptionPosition">First caption position</label>
+              <select id="topCaptionPosition">
+                <option value="top">Top</option>
+                <option value="center">Center</option>
+                <option value="bottom">Bottom</option>
+                <option value="custom">Custom</option>
+              </select>
+              <div id="topCaptionCustom" hidden>
+                <label for="topCaptionOffset">Vertical position</label>
+                <input
+                  type="range"
+                  id="topCaptionOffset"
+                  min="0"
+                  max="100"
+                  value="15"
+                />
+              </div>
+            </div>
+
+            <div class="meme-control-group">
+              <label for="bottomCaptionPosition">Second caption position</label>
+              <select id="bottomCaptionPosition">
+                <option value="top">Top</option>
+                <option value="center">Center</option>
+                <option value="bottom" selected>Bottom</option>
+                <option value="custom">Custom</option>
+              </select>
+              <div id="bottomCaptionCustom" hidden>
+                <label for="bottomCaptionOffset">Vertical position</label>
+                <input
+                  type="range"
+                  id="bottomCaptionOffset"
+                  min="0"
+                  max="100"
+                  value="85"
+                />
+              </div>
             </div>
 
             <div class="meme-control-group">
