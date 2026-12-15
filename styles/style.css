@@ -73,13 +73,13 @@
   --color-info: #78a5ff;
 }
 
-/* Icons color */
+/* Icons */
 :root[data-theme="dark"] .header-logo,
 :root[data-theme="dark"] .home-logo {
   filter: invert(1);
 }
 
-/* Global reset */
+/* Global styles */
 * {
   box-sizing: border-box;
 }
@@ -92,10 +92,8 @@ body {
   width: min(var(--site-width), calc(100% - 2rem));
   min-height: 100vh;
   margin: 0 auto;
-
   font-family: var(--font-primary);
   line-height: 1.6;
-
   background-color: var(--color-background);
   color: var(--color-text);
 }
@@ -121,10 +119,8 @@ a:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-
   padding: 1rem 1.25rem;
   margin: 1rem 0;
-
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -207,7 +203,6 @@ main {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.5rem;
-
   margin: 3rem 0;
   padding: 1rem 0;
   text-align: left;
@@ -259,10 +254,37 @@ main {
 }
 
 .tool-card {
+  display: block;
   min-height: 130px;
-  display: flex;
-  align-items: center;
-  padding: 1.5rem;
+  padding: 1.25rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  transition: border-color 150ms ease;
+}
+
+.tool-card:hover {
+  border-color: var(--color-accent);
+  text-decoration: none;
+}
+
+.tool-card h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.tool-card p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.tool-status {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  opacity: 0.65;
 }
 
 /* Feedback and support */
@@ -344,35 +366,6 @@ main {
   color: var(--color-text);
 }
 
-/* Tool cards */
-.tool-card {
-  display: block;
-  padding: 1.25rem;
-
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-
-  transition: border-color 150ms ease;
-}
-
-.tool-card:hover {
-  border-color: var(--color-accent);
-  text-decoration: none;
-}
-
-.tool-card h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
-}
-
-.tool-card p {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
 /* Footer */
 footer {
   display: flex;
@@ -381,15 +374,11 @@ footer {
   justify-content: center;
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
-
   padding: 1rem;
   margin: 1rem 0;
-
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
-
   background-color: var(--color-surface);
-
   color: var(--color-muted);
   font-size: 0.85rem;
   text-align: center;
@@ -407,7 +396,7 @@ footer a:hover {
   color: var(--color-accent);
 }
 
-/* Image metadata cleaner */
+/* Shared tool components */
 .tool-page {
   max-width: 760px;
   margin: 0 auto;
@@ -418,10 +407,8 @@ footer a:hover {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
-
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
@@ -437,61 +424,17 @@ footer a:hover {
   font: inherit;
 }
 
-.image-preview {
-  display: flex;
-  justify-content: center;
-  padding: 1rem;
-  margin-bottom: 1rem;
-
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-}
-
-.image-preview img {
-  display: block;
-  max-width: 100%;
-  max-height: 500px;
-  object-fit: contain;
-  border-radius: 4px;
-}
-
-#statusMessage {
-  color: var(--color-muted);
-  font-size: 0.9rem;
-}
-
-#downloadLink {
-  display: inline-block;
-  padding: 0.7rem 1.1rem;
-
-  color: var(--color-surface);
-  background: var(--color-accent);
-  border-radius: var(--radius-button);
-
-  font-weight: 600;
-}
-
-#downloadLink[hidden] {
-  display: none;
-}
-
-#downloadLink:hover {
-  text-decoration: none;
-  opacity: 0.9;
-}
-
-#downloadLink:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
-}
-
 .file-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
   width: 100%;
+}
+
+.file-actions input[type="file"] {
+  flex: 1;
+  min-width: 0;
 }
 
 #selectedFileName {
@@ -508,11 +451,6 @@ footer a:hover {
 
 #selectedFileName:not(:empty) {
   line-height: 1.5;
-}
-
-.file-actions input[type="file"] {
-  flex: 1;
-  min-width: 0;
 }
 
 .file-actions button,
@@ -541,14 +479,38 @@ footer a:hover {
   cursor: not-allowed;
 }
 
-#imageDetails {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.file-actions button:focus-visible,
+#cleanButton:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
 }
 
-#imageDetails[hidden] {
+#statusMessage {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+#downloadLink {
+  display: inline-block;
+  padding: 0.7rem 1.1rem;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-radius: var(--radius-button);
+  font-weight: 600;
+}
+
+#downloadLink[hidden] {
   display: none;
+}
+
+#downloadLink:hover {
+  text-decoration: none;
+  opacity: 0.9;
+}
+
+#downloadLink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
 }
 
 .metadata-section {
@@ -581,23 +543,6 @@ footer a:hover {
   overflow-wrap: anywhere;
 }
 
-#cleanButton {
-  align-self: flex-start;
-  color: var(--color-surface);
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-}
-
-#cleanButton:hover:not(:disabled) {
-  opacity: 0.9;
-}
-
-.file-actions button:focus-visible,
-#cleanButton:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
-}
-
 .metadata-notice {
   padding: 1.25rem;
   margin-top: 1.5rem;
@@ -615,6 +560,46 @@ footer a:hover {
   margin: 0.5rem 0 0;
   color: var(--color-muted);
   font-size: 0.9rem;
+}
+
+.image-preview {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.image-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Image metadata cleaner */
+#imageDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#imageDetails[hidden] {
+  display: none;
+}
+
+#cleanButton {
+  align-self: flex-start;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+#cleanButton:hover:not(:disabled) {
+  opacity: 0.9;
 }
 
 .location-warning {
@@ -777,19 +762,13 @@ footer a:hover {
   gap: 0.75rem;
 }
 
-.xml-controls select {
+.xml-controls select,
+.xml-output-heading input {
   padding: 0.55rem 0.75rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-button);
   background: var(--color-surface);
   color: var(--color-text);
-}
-
-.xml-output-heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
 }
 
 .xml-output-heading label {
@@ -799,11 +778,6 @@ footer a:hover {
 .xml-output-heading input {
   width: 180px;
   max-width: 100%;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
-  color: var(--color-text);
   font: inherit;
 }
 
@@ -840,7 +814,7 @@ footer a:hover {
   font-size: 0.9rem;
 }
 
-/* Workspace */
+/* Meme workspace */
 .meme-workspace {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -870,59 +844,7 @@ footer a:hover {
   font-size: 0.9rem;
 }
 
-.meme-rotation-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.meme-rotation-controls button {
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.meme-rotation-controls button:hover:not(:disabled) {
-  border-color: var(--color-accent);
-  background: var(--color-surface-hover);
-}
-
-.meme-rotation-controls button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.meme-order-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.meme-order-controls button {
-  padding: 0.6rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-button);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  cursor: pointer;
-}
-
-.meme-order-controls button:hover:not(:disabled) {
-  border-color: var(--color-accent);
-  background: var(--color-surface-hover);
-}
-
-.meme-order-controls button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-/* Image gallery */
+/* Meme gallery */
 .meme-gallery {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -955,7 +877,6 @@ footer a:hover {
   font-size: 0.9rem;
 }
 
-/* Clear button */
 .meme-gallery-footer button {
   padding: 8px 14px;
   border: 1px solid var(--color-border);
@@ -980,7 +901,99 @@ footer a:hover {
   cursor: not-allowed;
 }
 
-/* Editor controls */
+.meme-gallery-select {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.meme-gallery-item.selected .meme-gallery-select {
+  border-color: var(--color-accent);
+}
+
+.meme-gallery-select img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.meme-gallery-select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meme-gallery-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 130px;
+  padding: 12px;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background 0.2s;
+}
+
+.meme-gallery-add:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.meme-gallery-add-icon {
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1;
+}
+
+/* Meme editor controls */
+.meme-rotation-controls,
+.meme-order-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.meme-rotation-controls button,
+.meme-order-controls button {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.meme-rotation-controls button:hover:not(:disabled),
+.meme-order-controls button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.meme-rotation-controls button:disabled,
+.meme-order-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .meme-mode-controls,
 .meme-control-group {
   display: flex;
@@ -1040,6 +1053,57 @@ footer a:hover {
   gap: 0.65rem;
 }
 
+.meme-editor-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.meme-editor-actions button:hover:not(:disabled) {
+  background: var(--color-surface-hover);
+  border-color: var(--color-accent);
+}
+
+.meme-editor-actions button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+#removeImageButton {
+  color: var(--color-danger);
+}
+
+#removeImageButton:hover:not(:disabled) {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+#resetTextButton {
+  color: var(--color-text);
+}
+
+#resetTextButton:hover:not(:disabled) {
+  color: var(--color-accent);
+}
+
+.meme-editor-actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .meme-generator select:focus,
 .meme-generator input:focus-visible,
 .meme-generator button:focus-visible {
@@ -1051,7 +1115,7 @@ footer a:hover {
   display: none !important;
 }
 
-/* Preview */
+/* Meme preview */
 .meme-preview-section {
   display: flex;
   flex-direction: column;
@@ -1127,7 +1191,7 @@ footer a:hover {
   cursor: not-allowed;
 }
 
-/* Privacy notice */
+/* Meme notice */
 .meme-notice {
   padding: 1.25rem;
   margin-top: 1.5rem;
@@ -1146,121 +1210,237 @@ footer a:hover {
   color: var(--color-muted);
   font-size: 0.9rem;
 }
-.meme-gallery-select {
-  width: 100%;
+
+/* Image converter and compressor */
+#converterOptions,
+#compressorOptions {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 6px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
+  gap: 1.5rem;
+}
+
+#converterOptions[hidden],
+#compressorOptions[hidden],
+#conversionResults[hidden],
+#compressionResults[hidden] {
+  display: none;
+}
+
+#converterOptions > .metadata-section,
+#compressorOptions > .metadata-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#outputFormat {
+  width: 100%;
+  max-width: 260px;
+  padding: 0.65rem 0.75rem;
   color: var(--color-text);
-  cursor: pointer;
-  text-align: left;
-}
-
-.meme-gallery-item.selected .meme-gallery-select {
-  border-color: var(--color-accent);
-}
-
-.meme-gallery-select img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.meme-gallery-select span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.meme-gallery-add {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 130px;
-  padding: 12px;
-  border: 2px dashed var(--color-border);
-  border-radius: var(--radius-card);
-  background: transparent;
-  color: var(--color-muted);
-  cursor: pointer;
-  transition:
-    border-color 0.2s,
-    color 0.2s,
-    background 0.2s;
-}
-
-.meme-gallery-add:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
   background: var(--color-surface);
-}
-
-.meme-gallery-add-icon {
-  font-size: 32px;
-  font-weight: 300;
-  line-height: 1;
-}
-
-/* Meme editor action buttons */
-.meme-editor-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 16px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-button);
-  background: var(--color-surface);
-  color: var(--color-text);
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
 }
 
-.meme-editor-actions button:hover:not(:disabled) {
+#quality {
+  width: 100%;
+  max-width: 320px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+#quality:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#qualityValue,
+#qualityDescription {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+#qualityDescription {
+  max-width: 560px;
+  margin: 0;
+}
+
+.quality-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quality-presets button {
+  padding: 0.5rem 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  font: inherit;
+  cursor: pointer;
+}
+
+.quality-presets button:hover {
   background: var(--color-surface-hover);
+}
+
+.quality-presets button.active {
+  color: var(--color-surface);
+  background: var(--color-accent);
   border-color: var(--color-accent);
 }
 
-.meme-editor-actions button:focus-visible {
+.quality-presets button:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-/* Remove image */
-#removeImageButton {
-  color: var(--color-danger);
+#imageList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-#removeImageButton:hover:not(:disabled) {
-  border-color: var(--color-danger);
-  color: var(--color-danger);
+.converter-image-item {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
 }
 
-/* Reset text */
-#resetTextButton {
-  color: var(--color-text);
+.converter-image-item strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
 }
 
-#resetTextButton:hover:not(:disabled) {
-  color: var(--color-accent);
+.converter-image-item p {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
 }
 
-/* Disabled state */
-.meme-editor-actions button:disabled {
-  opacity: 0.45;
+#convertButton,
+#compressButton {
+  align-self: flex-start;
+  padding: 0.75rem 1.25rem;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#convertButton:hover:not(:disabled),
+#compressButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+#convertButton:disabled,
+#compressButton:disabled,
+#clearButton:disabled {
+  opacity: 0.5;
   cursor: not-allowed;
+}
+
+#convertButton:focus-visible,
+#compressButton:focus-visible,
+#clearButton:focus-visible,
+#outputFormat:focus-visible,
+#quality:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+#conversionResults,
+#compressionResults {
+  margin-top: 2rem;
+}
+
+#conversionResults > h2,
+#compressionResults > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+#resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Conversion and compression results */
+.conversion-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.conversion-card h3 {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.conversion-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.conversion-previews > div {
+  min-width: 0;
+}
+
+.conversion-previews h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.conversion-previews img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.conversion-previews p {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.conversion-card > p {
+  margin: 1rem 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.conversion-card > a {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-radius: var(--radius-button);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.conversion-card > a:hover {
+  background: var(--color-accent-hover);
+  text-decoration: none;
 }
 
 /* Responsive layout */
@@ -1298,24 +1478,26 @@ footer a:hover {
     grid-template-columns: 1fr;
   }
 
-  .metadata-section dl {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-
-  .metadata-section dd {
-    margin-bottom: 0.75rem;
-  }
-
+  .metadata-section dl,
   .cleaning-summary,
   .cleaning-details dl {
     grid-template-columns: 1fr;
     gap: 0.25rem;
   }
 
+  .metadata-section dd,
   .cleaning-summary dd,
   .cleaning-details dd {
     margin-bottom: 0.75rem;
+  }
+
+  #imageList,
+  .conversion-previews {
+    grid-template-columns: 1fr;
+  }
+
+  .conversion-previews img {
+    height: 160px;
   }
 }
 
