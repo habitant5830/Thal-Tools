@@ -28,6 +28,28 @@ const turndownService = new TurndownService({
   emDelimiter: "*",
 });
 
+function protectCodePlaceholders(html) {
+  const placeholders = [
+    "luks-uuid",
+    "root-uuid",
+    "package",
+    "package1",
+    "package2",
+    "package-name",
+    "term",
+    "sink-id",
+    "source-id",
+    "bt-sink-id",
+    "device-mac",
+  ];
+
+  const pattern = new RegExp(`<(\\/?)(${placeholders.join("|")})>`, "gi");
+
+  return html.replace(pattern, (match, closing, name) => {
+    return closing ? `&lt;/${name}&gt;` : `&lt;${name}&gt;`;
+  });
+}
+
 // Configure Marked
 marked.setOptions({
   gfm: true,
@@ -42,7 +64,7 @@ function updateStatus(message) {
 // Get current conversion direction
 function getConversionResult(content) {
   if (conversionMode === "html-to-markdown") {
-    return turndownService.turndown(content);
+    return turndownService.turndown(protectCodePlaceholders(content));
   }
 
   const html = marked.parse(content);
