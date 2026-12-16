@@ -28,6 +28,9 @@ const turndownService = new TurndownService({
   emDelimiter: "*",
 });
 
+// Enable GitHub Flavored Markdown (including tables)
+turndownService.use(turndownPluginGfm.gfm);
+
 function protectCodePlaceholders(html) {
   const placeholders = [
     "luks-uuid",
