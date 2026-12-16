@@ -43,10 +43,16 @@ function protectCodePlaceholders(html) {
     "device-mac",
   ];
 
-  const pattern = new RegExp(`<(\\/?)(${placeholders.join("|")})>`, "gi");
+  const pattern = new RegExp(`<(/?)(${placeholders.join("|")})>`, "gi");
 
   return html.replace(pattern, (match, closing, name) => {
-    return closing ? `&lt;/${name}&gt;` : `&lt;${name}&gt;`;
+    // Remove closing placeholder tags.
+    if (closing) {
+      return "";
+    }
+
+    // Preserve opening placeholder tags as literal text.
+    return `&lt;${name}&gt;`;
   });
 }
 
