@@ -1,0 +1,181 @@
+/* Image converter and compressor */
+#converterOptions,
+#compressorOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#converterOptions > .metadata-section,
+#compressorOptions > .metadata-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#outputFormat {
+  width: 100%;
+  max-width: 260px;
+  padding: 0.65rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  font: inherit;
+}
+
+#quality {
+  width: 100%;
+  max-width: 320px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+#quality:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#qualityValue,
+#qualityDescription {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+#qualityDescription {
+  max-width: 560px;
+  margin: 0;
+}
+
+.quality-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quality-presets button {
+  padding: 0.5rem 1rem;
+}
+
+.quality-presets button.active {
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+#imageList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.converter-image-item {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.converter-image-item strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+
+.converter-image-item p {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+#convertButton,
+#compressButton {
+  align-self: flex-start;
+  padding: 0.75rem 1.25rem;
+}
+
+#conversionResults,
+#compressionResults {
+  margin-top: 2rem;
+}
+
+#conversionResults > h2,
+#compressionResults > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+#resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Conversion and compression results */
+.conversion-card {
+  min-width: 0;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.conversion-card h3 {
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+
+.conversion-previews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.conversion-previews > div {
+  min-width: 0;
+}
+
+.conversion-previews h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+}
+
+.conversion-previews img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.conversion-previews p {
+  margin: 0.5rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.conversion-card > p {
+  margin: 1rem 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.conversion-card > a {
+  display: inline-block;
+  padding: 0.65rem 1rem;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-radius: var(--radius-button);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.conversion-card > a:hover {
+  background: var(--color-accent-hover);
+  text-decoration: none;
+}

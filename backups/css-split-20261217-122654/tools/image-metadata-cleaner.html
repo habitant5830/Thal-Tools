@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Image Metadata Cleaner — Thal Tools</title>
+    <meta
+      name="description"
+      content="Remove image metadata locally in your browser with Thal Tools."
+    />
+
+    <link rel="stylesheet" href="/styles/style.css" />
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+
+    <script src="/js/layout.js" defer></script>
+    <script src="/js/image-metadata/image-metadata-reader.js" defer></script>
+    <script src="/js/image-metadata/image-metadata-cleaner.js" defer></script>
+  </head>
+
+  <body>
+    <div id="header"></div>
+
+    <main>
+      <section class="tool-page">
+        <header class="page-heading">
+          <h1>Image Metadata Cleaner</h1>
+          <p>Inspect image metadata and remove it locally in your browser.</p>
+        </header>
+
+        <div class="tool-controls">
+          <label for="imageInput">Choose an image</label>
+
+          <div class="file-actions">
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/jpeg,image/png,image/png"
+            />
+
+            <button type="button" id="clearButton" disabled>Clear</button>
+          </div>
+        </div>
+
+        <span id="selectedFileName" aria-live="polite">
+          No image selected
+        </span>
+
+        <section id="imageDetails" hidden>
+          <div class="image-preview">
+            <img id="imagePreview" alt="Selected image preview" hidden />
+          </div>
+
+          <section class="metadata-section">
+            <h2>Image information</h2>
+            <dl id="imageInformation"></dl>
+          </section>
+
+          <section class="metadata-section">
+            <h2>Detected metadata</h2>
+            <dl id="metadataInformation"></dl>
+          </section>
+
+          <div id="locationWarning" class="location-warning" hidden>
+            <div class="location-warning-heading">
+              <strong>
+                <span aria-hidden="true">⚠</span>
+                Location information detected
+              </strong>
+
+              <button
+                type="button"
+                id="locationWarningToggle"
+                aria-expanded="false"
+                aria-controls="locationWarningDetails"
+              >
+                Why does this matter?
+              </button>
+            </div>
+
+            <p id="locationWarningDetails" hidden>
+              This image contains recognized location metadata. It may reveal
+              where the photograph was taken, potentially including private
+              places such as your home or workplace. Review the information
+              before sharing the original image.
+            </p>
+          </div>
+
+          <button type="button" id="cleanButton" disabled>Clean image</button>
+        </section>
+
+        <p id="statusMessage" role="status" aria-live="polite"></p>
+
+        <a id="downloadLink" hidden> Download cleaned image </a>
+      </section>
+
+      <section id="cleaningReport" class="cleaning-report" hidden>
+        <h2>Cleaning report</h2>
+
+        <dl class="cleaning-summary">
+          <dt>Metadata fields detected</dt>
+          <dd id="reportMetadataCount">—</dd>
+
+          <dt>Original file size</dt>
+          <dd id="reportOriginalSize">—</dd>
+
+          <dt>Cleaned file size</dt>
+          <dd id="reportCleanedSize">—</dd>
+        </dl>
+
+        <details class="cleaning-details">
+          <summary>View detected metadata</summary>
+          <dl id="reportMetadata"></dl>
+        </details>
+      </section>
+
+      <aside class="metadata-notice">
+        <strong>About metadata cleaning</strong>
+        <p>
+          Detection and removal are best-effort. The image is re-encoded
+          locally, but complete metadata removal cannot be guaranteed.
+        </p>
+      </aside>
+    </main>
+
+    <div id="footer"></div>
+  </body>
+</html>

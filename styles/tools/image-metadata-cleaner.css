@@ -1,0 +1,115 @@
+/* Image metadata cleaner */
+#imageDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+#imageDetails[hidden],
+.location-warning[hidden],
+.cleaning-report[hidden],
+#converterOptions[hidden],
+#compressorOptions[hidden],
+#conversionResults[hidden],
+#compressionResults[hidden] {
+  display: none;
+}
+
+#cleanButton {
+  align-self: flex-start;
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+#cleanButton:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.location-warning {
+  padding: 1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-warning);
+  border-left-width: 3px;
+  border-radius: var(--radius-card);
+}
+
+.location-warning-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.location-warning-heading strong {
+  color: var(--color-text);
+}
+
+.location-warning-heading button {
+  padding: 0;
+  color: var(--color-accent);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.location-warning-heading button:hover {
+  text-decoration: underline;
+}
+
+.location-warning p {
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Cleaning report */
+.cleaning-report {
+  width: 100%;
+  max-width: 760px;
+  margin: 1.5rem auto 0;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.cleaning-report h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.cleaning-summary,
+.cleaning-details dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 0.75rem 1rem;
+  margin: 0;
+}
+
+.cleaning-details {
+  padding-top: 1rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.cleaning-details summary {
+  color: var(--color-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cleaning-details dl {
+  margin-top: 1rem;
+}
+
+.cleaning-disclaimer {
+  padding-top: 1rem;
+  margin: 1.25rem 0 0;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,353 @@
+/* Dictionary update notice */
+
+.dictionary-update-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.dictionary-update-icon {
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+.dictionary-update-notice strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--color-text);
+}
+
+.dictionary-update-notice p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* Main editor */
+
+.spellchecker-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.spellchecker-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.spellchecker-language {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.spellchecker-language strong {
+  color: var(--color-text);
+}
+
+.autocorrect-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.autocorrect-toggle input {
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Text editor */
+
+#spellcheckInput {
+  width: 100%;
+  min-height: 260px;
+  padding: 16px;
+  resize: vertical;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.8;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+#spellcheckInput:focus {
+  border-color: var(--color-focus);
+}
+
+#spellcheckInput::placeholder {
+  color: var(--color-muted);
+  opacity: 0.8;
+}
+
+/* Statistics */
+
+.spellchecker-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+/* Action buttons */
+
+.spellchecker-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.spellchecker-actions button,
+.custom-word-input button,
+.dictionary-manager-heading button,
+.customWordList button,
+#suggestionList button {
+  padding: 9px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.spellchecker-actions button:hover:not(:disabled),
+.custom-word-input button:hover,
+.dictionary-manager-heading button:hover,
+.customWordList button:hover,
+#suggestionList button:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.spellchecker-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.spellchecker-actions .primary-button {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: white;
+}
+
+.spellchecker-actions .primary-button:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+/* Status message */
+
+.spellchecker-status {
+  min-height: 20px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.spellchecker-status[data-type="success"] {
+  color: #26834a;
+}
+
+.spellchecker-status[data-type="error"] {
+  color: #d04444;
+}
+
+.spellchecker-status[data-type="info"] {
+  color: var(--color-muted);
+}
+
+/* Suggestions */
+
+.spellchecker-suggestions,
+.custom-dictionary {
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.spellchecker-suggestions h2,
+.custom-dictionary h2 {
+  margin: 0 0 10px;
+  color: var(--color-text);
+  font-size: 1.15rem;
+}
+
+.spellchecker-suggestions p,
+.custom-dictionary p {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+#suggestionList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+#suggestionList p {
+  flex-basis: 100%;
+  margin: 4px 0;
+}
+
+#suggestionList button {
+  background: var(--color-background);
+}
+
+/* Custom dictionary */
+
+.custom-dictionary-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.custom-dictionary-heading h2 {
+  margin-bottom: 5px;
+}
+
+.custom-dictionary-heading p {
+  margin: 0;
+}
+
+.custom-word-input {
+  display: flex;
+  gap: 10px;
+}
+
+.custom-word-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  outline: none;
+}
+
+.custom-word-input input:focus {
+  border-color: var(--color-focus);
+}
+
+.custom-word-input button {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.custom-word-input button:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Dictionary manager */
+
+#dictionaryManager {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+}
+
+#dictionaryManager[hidden] {
+  display: none !important;
+}
+
+.dictionary-manager-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dictionary-manager-heading > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#customWordList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#customWordList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+#customWordList li button {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+}
+
+/* Privacy notice */
+
+.spellchecker-tool .metadata-notice {
+  margin-top: 0;
+}
+
+.spellchecker-tool .metadata-notice p {
+  line-height: 1.7;
+}
+#manageDictionaryButton {
+  padding: 9px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+#manageDictionaryButton:hover {
+  border-color: var(--color-accent);
+}

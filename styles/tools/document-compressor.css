@@ -1,0 +1,167 @@
+/* Document Compressor */
+
+.document-compressor {
+  width: 100%;
+}
+
+.compressor-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.compressor-editor,
+.compressor-results {
+  min-width: 0;
+}
+
+.compressor-upload-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  border: 2px dashed var(--color-border, #cccccc);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.compressor-upload-area.is-dragging {
+  border-color: var(--color-primary, #777777);
+  background: var(--color-surface-hover);
+}
+
+.compressor-upload-area p {
+  margin: 0;
+}
+
+.compressor-upload-area > span:last-child {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #777777);
+}
+
+.upload-icon {
+  font-size: 2rem;
+}
+
+.compressor-file-header,
+.compressor-file-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.compressor-file-header {
+  margin-top: 1.5rem;
+}
+
+.compressor-file-list,
+.compressor-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.compressor-file-item {
+  padding: 1rem;
+  border: 1px solid var(--color-border, #cccccc);
+  border-radius: 8px;
+}
+
+.compressor-file-details {
+  min-width: 0;
+}
+
+.compressor-file-name {
+  overflow-wrap: anywhere;
+}
+
+.compressor-file-metadata {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #777777);
+}
+
+.compressor-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.compressor-control-group select {
+  width: 100%;
+}
+
+.compressor-actions,
+.compressor-export-actions {
+  margin-top: 1.5rem;
+}
+
+.compressor-actions button,
+.compressor-export-actions button {
+  width: 100%;
+}
+
+.compressor-notice {
+  margin-top: 2rem;
+}
+
+.compressor-result-item {
+  padding: 1rem;
+  border: 1px solid var(--color-border, #cccccc);
+  border-radius: 8px;
+}
+
+.compressor-result-item p {
+  margin: 0.5rem 0;
+}
+
+.compressor-result-status {
+  font-size: 0.875rem;
+}
+
+.compressor-download {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.compressor-control-group label {
+  font-weight: 600;
+}
+
+.compressor-control-group select {
+  padding: 0.65rem 0.75rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  font: inherit;
+}
+
+.compressor-control-group input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--color-accent);
+}
+
+.compressor-control-group p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.compressor-control-group select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .compressor-workspace {
+    grid-template-columns: 1fr;
+  }
+}

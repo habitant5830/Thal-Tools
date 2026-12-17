@@ -1,0 +1,200 @@
+/* HTML and Markdown Converter */
+
+.html-markdown-tool {
+  max-width: 900px;
+}
+
+.converter-direction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.direction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.direction-label {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.direction-info strong {
+  font-size: 1rem;
+}
+
+.swap-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+.swap-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.swap-button span {
+  font-size: 1.25rem;
+}
+
+.converter-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.converter-editor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.6rem;
+}
+
+.converter-editor-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.converter-editor-heading label {
+  font-weight: 600;
+}
+
+.converter-editor-heading span {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.converter-editor textarea {
+  width: 100%;
+  min-height: 350px;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 0.875rem/1.6 monospace;
+  resize: vertical;
+  overflow-wrap: anywhere;
+}
+
+.converter-editor textarea:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.converter-editor textarea[readonly] {
+  background: var(--color-background);
+}
+
+.converter-editor textarea::placeholder {
+  color: var(--color-muted);
+  opacity: 0.75;
+}
+
+.converter-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.converter-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.converter-primary-actions button {
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    opacity 150ms ease;
+}
+
+.converter-primary-actions button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.converter-primary-actions #convertButton {
+  color: var(--color-surface);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.converter-primary-actions #convertButton:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.converter-primary-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.converter-primary-actions button:focus-visible,
+.swap-button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+#converterStatus {
+  min-height: 1.5rem;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.converter-hint {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.html-markdown-tool + .metadata-notice {
+  margin-top: 2rem;
+}
+
+/* =================================
+   Spellchecker
+================================= */
+
+.spellchecker-tool {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
